@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUA NAMA, SATU CERITA — Untuk Adek</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Playfair Display untuk judul romantis, Plus Jakarta Sans untuk isi cerita -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            paper: '#F7F2E9',
+            cocoa: '#3A2E28',
+            'cocoa-light': '#6B584E',
+            rosewood: '#C88A7B',
+            goldsoft: '#D4A373',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            garamond: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Tekstur kertas hangat halus */
+    body {
+      background-color: #FDFBF7;
+      color: #3A2E28;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(212, 163, 115, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(200, 138, 123, 0.09) 0%, transparent 45%);
+      overflow-x: hidden;
+    }
+
+    /* Efek kartu Polaroid */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 12px 12px 34px 12px;
+      border-radius: 14px;
+      box-shadow: 0 14px 35px -10px rgba(58, 46, 40, 0.14), 0 4px 12px rgba(58, 46, 40, 0.05);
+      border: 1px solid rgba(212, 163, 115, 0.25);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      position: relative;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.015) !important;
+      box-shadow: 0 22px 45px -12px rgba(58, 46, 40, 0.2);
+    }
+
+    /* Selotip kertas (Washi Tape) di atas Polaroid */
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 24px;
+      background: rgba(212, 163, 115, 0.38);
+      backdrop-filter: blur(2px);
+      border-left: 2px dashed rgba(255, 255, 255, 0.65);
+      border-right: 2px dashed rgba(255, 255, 255, 0.65);
+      border-radius: 3px;
+      z-index: 10;
+    }
+
+    /* Animasi Scroll Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animasi Bar Equalizer Musik */
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 16px; }
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 6px;
+      background-color: #C88A7B;
+      border-radius: 9999px;
+      transition: height 0.2s ease;
+    }
+
+    .playing .eq-bar:nth-child(1) { animation: eqBounce 0.85s infinite ease-in-out; }
+    .playing .eq-bar:nth-child(2) { animation: eqBounce 0.65s infinite ease-in-out 0.15s; }
+    .playing .eq-bar:nth-child(3) { animation: eqBounce 0.95s infinite ease-in-out 0.3s; }
+    .playing .eq-bar:nth-child(4) { animation: eqBounce 0.75s infinite ease-in-out 0.1s; }
+
+    /* Partikel Kelopak / Cahaya Melayang */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.6;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear infinite;
+    }
+
+    /* Hati melayang saat tombol peluk diklik */
+    @keyframes burstHeart {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    .heart-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: burstHeart 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Transisi amplop surat */
+    .letter-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, margin-top 0.6s ease;
+    }
+
+    .letter-content.open {
+      max-height: 2400px;
+      opacity: 1;
+      margin-top: 1.75rem;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-rosewood/20 selection:text-cocoa">
+
+  <!-- Audio Latar (Default mengarah ke lagu.mp3 di folder yang sama) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Indikator Progres Membaca di Bagian Atas -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 bg-paper/80 z-50">
+    <div id="reading-progress" class="h-full bg-gradient-to-r from-goldsoft via-rosewood to-goldsoft w-0 transition-all duration-150 rounded-r-full"></div>
+  </div>
+
+  <!-- Wadah Partikel Lembut Melayang -->
+  <div id="particles-container" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. HALAMAN PEMBUKA (COVER SCREEN / HERO GATE)
+  ========================================================= -->
+  <section id="cover-screen" class="fixed inset-0 z-40 flex items-center justify-center px-5 py-8 bg-cream/95 backdrop-blur-md transition-all duration-1000 overflow-y-auto">
+    <div class="max-w-xl w-full bg-white/90 border border-goldsoft/30 rounded-3xl p-7 sm:p-11 shadow-2xl text-center relative my-auto">
+      <!-- Ornamen Garis Atas -->
+      <div class="flex items-center justify-center gap-3 mb-5 text-rosewood">
+        <span class="h-px w-10 bg-goldsoft/50"></span>
+        <span class="text-xs uppercase tracking-[0.28em] font-semibold text-cocoa-light">Sebuah Cerita Kecil</span>
+        <span class="h-px w-10 bg-goldsoft/50"></span>
+      </div>
+
+      <!-- Judul Utama -->
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-cocoa leading-tight mb-3">
+        DUA NAMA, SATU CERITA
+      </h1>
+
+      <!-- Subjudul -->
+      <p class="font-garamond italic text-xl sm:text-2xl text-rosewood mb-6">
+        A story that started unexpectedly.
+      </p>
+
+      <!-- Paragraf Pembuka -->
+      <div class="space-y-3.5 text-sm sm:text-base text-cocoa-light leading-relaxed mb-8 px-1">
+        <p>
+          Ada banyak hal dalam hidup yang tidak pernah kita rencanakan. Salah satunya adalah pertemuan dengan seseorang yang akhirnya menjadi bagian penting dalam perjalanan kita.
+        </p>
+        <p>
+          Aku tidak pernah menyangka, dari sebuah pertemuan sederhana, akan ada cerita sepanjang ini yang ingin terus aku lanjutkan bersamamu.
+        </p>
+        <p class="font-medium text-cocoa pt-1">
+          Dan inilah cerita kita.
+        </p>
+      </div>
+
+      <!-- Tombol Buka Cerita & Putar Lagu -->
+      <button id="open-story-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-cocoa to-[#524037] text-cream font-medium text-sm sm:text-base shadow-lg shadow-cocoa/20 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 cursor-pointer">
+        <span>Buka Cerita Kita</span>
+        <span class="text-goldsoft text-lg">✨</span>
+      </button>
+
+      <!-- Tombol Pengaturan Lokal (Untuk pratinjau cepat foto & lagu langsung dari perangkat) -->
+      <div class="mt-6 pt-4 border-t border-goldsoft/20">
+        <button id="toggle-media-helper" type="button" class="text-xs text-cocoa-light/80 hover:text-rosewood underline underline-offset-4 transition-colors cursor-pointer">
+          Muat foto &amp; lagu langsung dari perangkat (untuk pratinjau)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DRAWER BANTUAN MUAT FOTO & LAGU LOKAL (OPSIONAL / PRATINJAU)
+  ========================================================= -->
+  <div id="media-helper-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/50 backdrop-blur-sm p-4">
+    <div class="bg-cream border border-goldsoft/40 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button id="close-media-helper" type="button" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-paper text-cocoa flex items-center justify-center hover:bg-rosewood hover:text-white transition-colors cursor-pointer" aria-label="Tutup">
+        ✕
+      </button>
+      <h3 class="font-serif text-xl font-bold text-cocoa mb-1">Pasang Foto &amp; Lagu Sementara</h3>
+      <p class="text-xs text-cocoa-light mb-4 leading-relaxed">
+        Secara bawaan, halaman ini otomatis membaca <code class="bg-paper px-1.5 py-0.5 rounded text-cocoa">foto1.jpg</code>–<code class="bg-paper px-1.5 py-0.5 rounded text-cocoa">foto7.jpg</code> dan <code class="bg-paper px-1.5 py-0.5 rounded text-cocoa">lagu.mp3</code> di folder yang sama. Gunakan menu ini jika ingin langsung mengetes file dari HP/Laptopmu sekarang:
+      </p>
+
+      <div class="space-y-4">
+        <div class="bg-white p-3.5 rounded-2xl border border-goldsoft/25">
+          <label class="block text-xs font-semibold text-cocoa mb-1.5">1. Pilih 7 Foto Sekaligus (Bab 01 – 07)</label>
+          <input id="local-photos-input" type="file" accept="image/*" multiple class="block w-full text-xs text-cocoa-light file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-rosewood/15 file:text-cocoa hover:file:bg-rosewood/25 cursor-pointer" />
+          <p id="photo-upload-status" class="text-[11px] text-cocoa-light mt-1.5">Belum ada foto dipilih (menggunakan foto1.jpg – foto7.jpg).</p>
+        </div>
+
+        <div class="bg-white p-3.5 rounded-2xl border border-goldsoft/25">
+          <label class="block text-xs font-semibold text-cocoa mb-1.5">2. Pilih File Lagu (.mp3 / .m4a)</label>
+          <input id="local-audio-input" type="file" accept="audio/*" class="block w-full text-xs text-cocoa-light file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-medium file:bg-goldsoft/20 file:text-cocoa hover:file:bg-goldsoft/30 cursor-pointer" />
+          <p id="audio-upload-status" class="text-[11px] text-cocoa-light mt-1.5">Menggunakan default: lagu.mp3</p>
+        </div>
+      </div>
+
+      <button id="done-media-helper" type="button" class="mt-5 w-full py-3 rounded-full bg-cocoa text-cream text-sm font-medium hover:bg-cocoa/90 transition-colors cursor-pointer">
+        Selesai &amp; Terapkan
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. KONTEN UTAMA CERITA (7 BAB + SURAT + CATATAN KECIL)
+  ========================================================= -->
+  <main id="main-story" class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-32 opacity-0 transition-opacity duration-1000">
+
+    <!-- Header Halaman Utama -->
+    <header class="text-center max-w-2xl mx-auto mb-20 sm:mb-28 reveal-section">
+      <p class="text-xs uppercase tracking-[0.3em] text-rosewood font-semibold mb-3">
+        Mas &amp; Adek
+      </p>
+      <h1 class="font-serif text-4xl sm:text-6xl font-bold text-cocoa tracking-tight mb-4">
+        DUA NAMA, SATU CERITA
+      </h1>
+      <p class="font-garamond italic text-2xl sm:text-3xl text-cocoa-light mb-8">
+        A story that started unexpectedly.
+      </p>
+      <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-goldsoft to-transparent mx-auto mb-8"></div>
+      <div class="space-y-4 text-base sm:text-lg text-cocoa-light leading-relaxed">
+        <p>
+          Ada banyak hal dalam hidup yang tidak pernah kita rencanakan. Salah satunya adalah pertemuan dengan seseorang yang akhirnya menjadi bagian penting dalam perjalanan kita.
+        </p>
+        <p>
+          Aku tidak pernah menyangka, dari sebuah pertemuan sederhana, akan ada cerita sepanjang ini yang ingin terus aku lanjutkan bersamamu.
+        </p>
+        <p class="font-serif italic text-xl text-cocoa pt-2">
+          Dan inilah cerita kita.
+        </p>
+      </div>
+    </header>
+
+    <!-- Daftar Bab Cerita -->
+    <div class="space-y-24 sm:space-y-32">
+
+      <!-- BAB 01 -->
+      <article class="reveal-section grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="md:col-span-5 order-1">
+          <div class="polaroid-card -rotate-2 cursor-zoom-in" onclick="openLightbox(this)">
+            <div class="washi-tape"></div>
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-paper">
+              <img id="story-photo-1" src="foto1.jpg" alt="Awal cerita di kampus" class="w-full h-full object-cover" onerror="handleImageFallback(this, '01. Awal Cerita', 'foto1.jpg')" />
+            </div>
+            <p class="font-garamond italic text-center text-lg text-cocoa-light mt-3">
+              Awal cerita di kampus
+            </p>
+          </div>
+        </div>
+        <div class="md:col-span-7 order-2 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-rosewood/15 text-rosewood text-xs font-semibold tracking-wider uppercase">
+            Bab 01
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
+            01. The Beginning — Awal yang Tidak Direncanakan
+          </h2>
+          <div class="space-y-4 text-cocoa-light text-base leading-relaxed">
+            <p>
+              Semuanya berawal dari hal sederhana, di sebuah tempat makan dekat kampus, <strong class="text-cocoa font-medium">Ayam Jamur</strong>.
+            </p>
+            <p>
+              Awalnya, aku hanya melihatmu tanpa pernah berpikir bahwa suatu hari nanti kamu akan menjadi seseorang yang begitu berarti.
+            </p>
+            <p>
+              Aku bahkan harus mencari tahu namamu melalui Sinta. Setelah itu, perlahan aku mulai mencoba mengenalmu, mencari cara untuk mendapatkan perhatianmu, dan berharap ada kesempatan untuk menjadi lebih dekat.
+            </p>
+            <p>
+              Lucunya, saat itu aku belum tahu akan sejauh apa cerita ini berjalan.
+            </p>
+            <p class="font-serif italic text-lg text-cocoa border-l-2 border-goldsoft pl-4 py-1">
+              Ternyata, terkadang sesuatu yang paling berarti justru dimulai dari hal yang tidak pernah kita rencanakan.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAB 02 -->
+      <article class="reveal-section grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="md:col-span-5 order-1 md:order-2">
+          <div class="polaroid-card rotate-2 cursor-zoom-in" onclick="openLightbox(this)">
+            <div class="washi-tape" style="transform: translateX(-50%) rotate(2deg);"></div>
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-paper">
+              <img id="story-photo-2" src="foto4.jpg" alt="Langkah demi langkah mengenalmu" class="w-full h-full object-cover" onerror="handleImageFallback(this, '02. Sebuah Perjuangan', 'foto4.jpg')" />
+            </div>
+            <p class="font-garamond italic text-center text-lg text-cocoa-light mt-3">
+              Langkah demi langkah mengenalmu
+            </p>
+          </div>
+        </div>
+        <div class="md:col-span-7 order-2 md:order-1 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-goldsoft/20 text-cocoa text-xs font-semibold tracking-wider uppercase">
+            Bab 02
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
+            02. The Process — Tentang Sebuah Perjuangan
+          </h2>
+          <div class="space-y-4 text-cocoa-light text-base leading-relaxed">
+            <p>
+              Mengenalmu bukan perjalanan yang selalu mudah.
+            </p>
+            <p>
+              Ada waktu ketika kamu sulit diajak bercerita. Ada saat ketika aku harus mencari cara agar kita bisa semakin dekat.
+            </p>
+            <p>
+              Berbulan-bulan bukan waktu yang sebentar untuk mengenal seseorang. Namun, dari proses itu aku belajar bahwa sebuah hubungan tidak selalu dimulai dengan kedekatan. Terkadang, semuanya membutuhkan kesabaran, usaha, dan keberanian untuk tetap mencoba.
+            </p>
+            <p>
+              Sekarang, melihatmu yang semakin terbuka dan mulai banyak bercerita kepadaku menjadi salah satu hal sederhana yang sangat aku syukuri.
+            </p>
+            <p class="font-serif italic text-lg text-cocoa border-l-2 border-rosewood pl-4 py-1">
+              Aku tidak ingin hanya mengenal siapa dirimu hari ini. Aku juga ingin terus mengenal dirimu yang mungkin belum sempat kamu tunjukkan.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAB 03 -->
+      <article class="reveal-section grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="md:col-span-5 order-1">
+          <div class="polaroid-card -rotate-1 cursor-zoom-in" onclick="openLightbox(this)">
+            <div class="washi-tape"></div>
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-paper">
+              <img id="story-photo-3" src="foto2.jpg" alt="Perjalanan dan kenangan bersama" class="w-full h-full object-cover" onerror="handleImageFallback(this, '03. Danau Lau Kawar', 'foto2.jpg')" />
+            </div>
+            <p class="font-garamond italic text-center text-lg text-cocoa-light mt-3">
+              Perjalanan &amp; kenangan bersama
+            </p>
+          </div>
+        </div>
+        <div class="md:col-span-7 order-2 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-rosewood/15 text-rosewood text-xs font-semibold tracking-wider uppercase">
+            Bab 03
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
+            03. Our First Memory — Danau Lau Kawar
+          </h2>
+          <div class="space-y-4 text-cocoa-light text-base leading-relaxed">
+            <p>
+              Ada satu perjalanan yang tidak ingin aku lupakan, yaitu saat pertama kali kita pergi bersama ke <strong class="text-cocoa font-medium">Danau Lau Kawar</strong>.
+            </p>
+            <p>
+              Hujan turun, suasana menjadi dingin, dan kamu sampai kedinginan.
+            </p>
+            <p>
+              Mungkin bagi orang lain itu hanya sebuah perjalanan biasa. Namun, bagiku, kenangan seperti itulah yang membuat sebuah hubungan memiliki cerita.
+            </p>
+            <p>
+              Bukan tentang seberapa jauh kita pergi, seberapa mahal tempat yang kita kunjungi, atau seberapa sempurna semuanya berjalan.
+            </p>
+            <p class="font-serif italic text-lg text-cocoa border-l-2 border-goldsoft pl-4 py-1">
+              Tetapi tentang siapa yang ada di samping kita ketika kenangan itu tercipta. Dan saat itu, orangnya adalah kamu.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAB 04 -->
+      <article class="reveal-section grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="md:col-span-5 order-1 md:order-2">
+          <div class="polaroid-card rotate-1 cursor-zoom-in" onclick="openLightbox(this)">
+            <div class="washi-tape" style="transform: translateX(-50%) rotate(3deg);"></div>
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-paper">
+              <img id="story-photo-4" src="foto3.jpg" alt="Hal-hal kecil yang berarti" class="w-full h-full object-cover" onerror="handleImageFallback(this, '04. Hal-Hal Sederhana', 'foto3.jpg')" />
+            </div>
+            <p class="font-garamond italic text-center text-lg text-cocoa-light mt-3">
+              Hal-hal kecil yang berarti
+            </p>
+          </div>
+        </div>
+        <div class="md:col-span-7 order-2 md:order-1 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-goldsoft/20 text-cocoa text-xs font-semibold tracking-wider uppercase">
+            Bab 04
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
+            04. The Little Things — Hal-Hal Sederhana
+          </h2>
+          <div class="space-y-4 text-cocoa-light text-base leading-relaxed">
+            <p>
+              Aku suka bagaimana hal-hal sederhana perlahan menjadi kebiasaan.
+            </p>
+            <p>
+              Memanggilmu <strong class="text-cocoa font-medium">Adek</strong>, mendengar suaramu melalui telepon, bercerita tentang hari yang kita lalui, sampai hal-hal kecil yang mungkin tidak dianggap penting oleh orang lain.
+            </p>
+            <p>
+              Bagiku, semuanya memiliki arti.
+            </p>
+            <p>
+              Aku tidak membutuhkan setiap hari menjadi istimewa. Aku hanya ingin tetap memiliki seseorang untuk berbagi cerita, mendengar keluh kesah, dan saling menemani meskipun hari sedang tidak berjalan baik.
+            </p>
+            <p class="font-serif italic text-lg text-cocoa border-l-2 border-rosewood pl-4 py-1">
+              Karena ternyata, bahagia tidak selalu datang dari sesuatu yang besar. Kadang, cukup dengan mengetahui bahwa kamu baik-baik saja.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAB 05 -->
+      <article class="reveal-section grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="md:col-span-5 order-1">
+          <div class="polaroid-card -rotate-2 cursor-zoom-in" onclick="openLightbox(this)">
+            <div class="washi-tape"></div>
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-paper">
+              <img id="story-photo-5" src="foto5.jpg" alt="Belajar saling menjaga" class="w-full h-full object-cover" onerror="handleImageFallback(this, '05. Tidak Harus Sempurna', 'foto5.jpg')" />
+            </div>
+            <p class="font-garamond italic text-center text-lg text-cocoa-light mt-3">
+              Belajar saling menjaga
+            </p>
+          </div>
+        </div>
+        <div class="md:col-span-7 order-2 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-rosewood/15 text-rosewood text-xs font-semibold tracking-wider uppercase">
+            Bab 05
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
+            05. Not Always Perfect — Kita Tidak Harus Sempurna
+          </h2>
+          <div class="space-y-4 text-cocoa-light text-base leading-relaxed">
+            <p>
+              Aku tahu, hubungan kita tidak selalu berjalan sesuai keinginan.
+            </p>
+            <p>
+              Ada ego, perbedaan pendapat, kesalahpahaman, dan hal-hal yang terkadang membuat kita harus belajar memahami satu sama lain.
+            </p>
+            <p>
+              Namun, aku tidak ingin menjadikan setiap perbedaan sebagai alasan untuk berhenti berusaha.
+            </p>
+            <p>
+              Aku ingin kita belajar mendengarkan, saling menghargai, mengakui kesalahan, dan memperbaiki apa yang memang perlu diperbaiki.
+            </p>
+            <p>
+              Aku tidak menjanjikan hubungan yang selalu sempurna. Tetapi aku ingin menjadi seseorang yang tidak berhenti belajar untuk memperlakukanmu dengan baik.
+            </p>
+            <p class="font-serif italic text-lg text-cocoa border-l-2 border-goldsoft pl-4 py-1">
+              Bagiku, mencintai bukan hanya tentang perasaan, tetapi juga tentang bagaimana kita menjaga dan menghargai satu sama lain.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- BAB 06 -->
+      <article class="reveal-section grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+        <div class="md:col-span-5 order-1 md:order-2">
+          <div class="polaroid-card rotate-2 cursor-zoom-in" onclick="openLightbox(this)">
+            <div class="washi-tape" style="transform: translateX(-50%) rotate(2deg);"></div>
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-paper">
+              <img id="story-photo-6" src="foto6.jpg" alt="Mimpi yang perlahan kita usahakan" class="w-full h-full object-cover" onerror="handleImageFallback(this, '06. Tentang Masa Depan', 'foto6.jpg')" />
+            </div>
+            <p class="font-garamond italic text-center text-lg text-cocoa-light mt-3">
+              Mimpi yang perlahan kita usahakan
+            </p>
+          </div>
+        </div>
+        <div class="md:col-span-7 order-2 md:order-1 space-y-4">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-goldsoft/20 text-cocoa text-xs font-semibold tracking-wider uppercase">
+            Bab 06
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa leading-snug">
+            06. Our Future — Tentang Masa Depan
+          </h2>
+          <div class="space-y-4 text-cocoa-light text-base leading-relaxed">
+            <p>
+              Ada banyak hal yang belum kita capai.
+            </p>
+            <p>
+              Ada mimpi yang masih harus diperjuangkan, perjalanan yang belum kita lakukan, dan cerita yang belum sempat kita tuliskan.
+            </p>
+            <p>
+              Aku masih ingat tentang keinginan kita untuk <strong class="text-cocoa font-medium">memiliki rumah sebelum menikah</strong>.
+            </p>
+            <p>
+              Sebuah rumah yang mungkin suatu hari nanti bukan hanya menjadi tempat untuk pulang, tetapi juga tempat kita membangun kehidupan.
+            </p>
+            <p>
+              Aku tidak tahu bagaimana perjalanan ke depan akan berlangsung. Namun, aku ingin terus mengusahakan masa depan yang pernah kita bicarakan.
+            </p>
+            <p class="font-serif italic text-lg text-cocoa border-l-2 border-rosewood pl-4 py-1">
+              Bukan hanya membayangkannya, tetapi perlahan mewujudkannya.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- =========================================================
+           BAB 07: SURAT INTERAKTIF (A LETTER FOR YOU)
+      ========================================================= -->
+      <section class="reveal-section pt-6">
+        <div class="bg-white border border-goldsoft/40 rounded-3xl p-6 sm:p-12 shadow-xl relative overflow-hidden">
+          <!-- Aksen Sudut Halus -->
+          <div class="absolute top-0 right-0 w-36 h-36 bg-rosewood/10 rounded-bl-full pointer-events-none"></div>
+
+          <div class="text-center max-w-xl mx-auto">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-rosewood/15 text-rosewood text-xs font-semibold tracking-wider uppercase mb-3">
+              Bab 07
+            </span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-cocoa mb-3">
+              07. A Letter For You — Untuk Adek
+            </h2>
+            <p class="text-sm sm:text-base text-cocoa-light mb-6">
+              Sebuah surat yang Mas tulis khusus untuk Adek baca pelan-pelan.
+            </p>
+
+            <!-- Tombol Buka / Tutup Amplop Surat -->
+            <button id="toggle-letter-btn" type="button" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-rosewood text-white font-medium text-sm sm:text-base shadow-md hover:bg-rosewood/90 hover:shadow-lg transition-all duration-300 cursor-pointer">
+              <span id="letter-btn-icon">✉️</span>
+              <span id="letter-btn-text">Buka Surat Untuk Adek</span>
+            </button>
+          </div>
+
+          <!-- Isi Surat yang Terbuka Halus -->
+          <div id="letter-content" class="letter-content">
+            <div class="pt-8 border-t border-goldsoft/30 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+              <div class="md:col-span-5">
+                <div class="polaroid-card -rotate-1 cursor-zoom-in" onclick="openLightbox(this)">
+                  <div class="washi-tape"></div>
+                  <div class="aspect-[3/4] w-full overflow-hidden rounded-lg bg-paper">
+                    <img id="story-photo-7" src="foto7.jpg" alt="Untuk Adek, dari Mas" class="w-full h-full object-cover" onerror="handleImageFallback(this, '07. Untuk Adek', 'foto7.jpg')" />
+                  </div>
+                  <p class="font-garamond italic text-center text-lg text-cocoa-light mt-3">
+                    Untuk Adek, dari Mas
+                  </p>
+                </div>
+              </div>
+
+              <div class="md:col-span-7 space-y-4 text-cocoa-light text-base leading-relaxed font-sans">
+                <p class="font-serif text-xl font-semibold text-cocoa">Adek,</p>
+                <p>
+                  Terima kasih sudah menjadi bagian dari perjalanan Mas sampai sejauh ini.
+                </p>
+                <p>
+                  Terima kasih untuk setiap cerita, waktu, perhatian, tawa, dan hal-hal sederhana yang mungkin tidak selalu sempat Mas ucapkan.
+                </p>
+                <p>
+                  Mas tidak ingin hanya menjadi seseorang yang hadir ketika semuanya menyenangkan. Mas juga ingin belajar menjadi tempat yang nyaman ketika dunia sedang terasa melelahkan.
+                </p>
+                <p>
+                  Mas tidak tahu berapa banyak cerita yang masih menunggu kita di depan. Tetapi satu hal yang Mas tahu, Mas ingin terus mengenal Adek, tumbuh bersama, dan memperjuangkan hal-hal baik yang pernah kita impikan.
+                </p>
+                <p>
+                  Jika suatu hari nanti kita melihat kembali halaman ini, Mas berharap kita bisa tersenyum dan berkata:
+                </p>
+                <p class="italic text-cocoa">
+                  Ternyata, perjalanan yang dimulai dari pertemuan sederhana ini membawa kita sejauh itu.
+                </p>
+                <p class="font-serif text-xl font-bold text-cocoa pt-1">
+                  Dua nama, satu cerita.
+                </p>
+                <p>
+                  Dan semoga, cerita ini masih panjang.
+                </p>
+                <div class="pt-4">
+                  <p class="text-cocoa-light">Dengan sayang,</p>
+                  <p class="font-serif text-2xl font-bold text-rosewood mt-0.5">Mas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           A LITTLE NOTE & TOMBOL INTERAKTIF TANDA CINTA
+      ========================================================= -->
+      <section class="reveal-section">
+        <div class="bg-paper border-2 border-dashed border-goldsoft/50 rounded-3xl p-7 sm:p-12 text-center max-w-2xl mx-auto relative">
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white text-rosewood shadow-sm mb-4 text-xl">
+            🤍
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-cocoa mb-5">
+            A LITTLE NOTE
+          </h3>
+
+          <div id="little-note-box" class="space-y-4 text-cocoa-light text-base leading-relaxed">
+            <p>
+              Untuk Adek, jangan pernah merasa bahwa Adek harus selalu menjadi sempurna untuk dicintai.
+            </p>
+            <p>
+              Tetaplah menjadi diri sendiri, terus tumbuh, dan jangan kehilangan hal-hal baik dalam dirimu.
+            </p>
+            <p>
+              Mas ingin melihat Adek bahagia, mencapai apa yang Adek impikan, dan menjadi versi terbaik dari diri Adek sendiri.
+            </p>
+            <p class="font-medium text-cocoa">
+              Dan semoga Mas masih menjadi seseorang yang bisa Adek ajak berbagi cerita dalam setiap proses itu.
+            </p>
+          </div>
+
+          <!-- Interaksi Akhir: Tombol Kirim Peluk / Tanda Cinta -->
+          <div class="mt-9 pt-7 border-t border-goldsoft/30">
+            <button id="love-tap-btn" type="button" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-rosewood to-goldsoft text-white font-medium text-sm sm:text-base shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+              <span>Kirim Peluk &amp; Tanda Cinta untuk Mas</span>
+              <span>♥</span>
+            </button>
+            <p id="love-feedback" class="text-sm font-garamond italic text-rosewood mt-3 h-6 opacity-0 transition-opacity duration-500">
+              Peluk &amp; doa baik sudah tersampaikan untuk Mas ♥
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer Kecil -->
+    <footer class="text-center mt-20 pt-8 border-t border-goldsoft/20 text-xs text-cocoa-light/75">
+      <p class="font-serif italic text-sm text-cocoa mb-1">Dua Nama, Satu Cerita</p>
+      <p>Dibuat khusus untuk menyimpan setiap langkah perjalanan kita.</p>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       3. PEMUTAR MUSIK MENGAMBANG (FLOATING MUSIC PILL)
+  ========================================================= -->
+  <div id="music-player-pill" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-40 bg-white/95 backdrop-blur-md border border-goldsoft/40 rounded-full px-4 py-2.5 shadow-xl flex items-center justify-between sm:justify-start gap-3.5 transition-all duration-500 translate-y-24 opacity-0">
+    <!-- Tombol Play/Pause -->
+    <button id="music-toggle-btn" type="button" class="w-10 h-10 rounded-full bg-cocoa text-cream flex items-center justify-center shrink-0 hover:bg-rosewood transition-colors cursor-pointer" aria-label="Putar atau Jeda Lagu">
+      <svg id="icon-play" class="w-4 h-4 ml-0.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+
+    <!-- Info Lagu & Equalizer -->
+    <div class="min-w-0 flex-1 sm:max-w-[190px]">
+      <div class="flex items-center gap-2">
+        <div id="eq-bars" class="flex items-end gap-0.5 h-4 shrink-0">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+        <p id="song-title-label" class="text-xs font-semibold text-cocoa truncate">
+          Mesin Waktu — Saxophone
+        </p>
+      </div>
+      <p id="music-status-text" class="text-[11px] text-cocoa-light truncate">
+        Sedang mengalun...
+      </p>
+    </div>
+
+    <!-- Tombol Mute/Unmute -->
+    <button id="mute-toggle-btn" type="button" class="w-8 h-8 rounded-full bg-paper text-cocoa-light hover:text-cocoa flex items-center justify-center shrink-0 transition-colors cursor-pointer" aria-label="Bisukan atau Bunyikan">
+      <svg id="icon-vol-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+      <svg id="icon-vol-off" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+    </button>
+
+    <!-- Tombol Cepat Buka Pengaturan Media Lokal -->
+    <button id="quick-media-btn" type="button" class="w-8 h-8 rounded-full bg-paper text-cocoa-light hover:text-rosewood flex items-center justify-center shrink-0 transition-colors cursor-pointer" title="Ganti Foto / Lagu Pratinjau" aria-label="Ganti Foto atau Lagu">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       4. MODAL LIGHTBOX ZOOM FOTO POLAROID
+  ========================================================= -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/85 backdrop-blur-md p-4" onclick="closeLightbox()">
+    <div class="max-w-lg w-full bg-white p-3 pb-6 rounded-2xl shadow-2xl relative" onclick="event.stopPropagation()">
+      <button type="button" onclick="closeLightbox()" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-cream text-cocoa font-bold shadow-md flex items-center justify-center hover:bg-rosewood hover:text-white transition-colors cursor-pointer">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="Perbesar Foto" class="w-full max-h-[72vh] object-contain rounded-xl bg-paper" />
+      <p id="lightbox-caption" class="font-garamond italic text-xl text-center text-cocoa mt-3"></p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // INISIALISASI ELEMEN UTAMA
+    // =========================================================
+    const coverScreen = document.getElementById('cover-screen');
+    const openStoryBtn = document.getElementById('open-story-btn');
+    const mainStory = document.getElementById('main-story');
+    const bgMusic = document.getElementById('bg-music');
+    const musicPlayerPill = document.getElementById('music-player-pill');
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const eqBars = document.getElementById('eq-bars');
+    const musicStatusText = document.getElementById('music-status-text');
+    const muteToggleBtn = document.getElementById('mute-toggle-btn');
+    const iconVolOn = document.getElementById('icon-vol-on');
+    const iconVolOff = document.getElementById('icon-vol-off');
+
+    // =========================================================
+    // 1. FALLBACK GAMBAR ELEGAN (JIKA FOTO BELUM DITEMUKAN)
+    // =========================================================
+    function handleImageFallback(imgElement, label, expectedFile) {
+      // Mencegah loop error
+      imgElement.onerror = null;
+      const svgPlaceholder = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F7F2E9"/>
+              <stop offset="100%" stop-color="#EFE4D6"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="800" fill="url(#bg)"/>
+          <circle cx="300" cy="320" r="64" fill="#C88A7B" fill-opacity="0.18"/>
+          <path d="M300 352c-22-18-42-34-42-54 0-14 11-25 25-25 8 0 14 4 17 10 3-6 9-10 17-10 14 0 25 11 25 25 0 20-20 36-42 54z" fill="#C88A7B"/>
+          <text x="300" y="435" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#3A2E28">${label}</text>
+          <text x="300" y="472" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#6B584E">Simpan foto sebagai: ${expectedFile}</text>
+        </svg>
+      `;
+      imgElement.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgPlaceholder.trim());
+    }
+
+    // =========================================================
+    // 2. KONTROL MUSIK LATAR
+    // =========================================================
+    function updateMusicUI(isPlaying) {
+      if (isPlaying) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        eqBars.classList.add('playing');
+        musicStatusText.textContent = 'Sedang mengalun...';
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        eqBars.classList.remove('playing');
+        musicStatusText.textContent = 'Lagu dijeda';
+      }
+    }
+
+    async function playBackgroundMusic() {
+      try {
+        bgMusic.volume = 0.85;
+        await bgMusic.play();
+        updateMusicUI(true);
+      } catch (err) {
+        // Jika file lagu.mp3 belum ada atau diblokir browser
+        updateMusicUI(false);
+        musicStatusText.textContent = 'Klik Play / pilih lagu.mp3';
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        playBackgroundMusic();
+      } else {
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    });
+
+    muteToggleBtn.addEventListener('click', () => {
+      bgMusic.muted = !bgMusic.muted;
+      if (bgMusic.muted) {
+        iconVolOn.classList.add('hidden');
+        iconVolOff.classList.remove('hidden');
+      } else {
+        iconVolOn.classList.remove('hidden');
+        iconVolOff.classList.add('hidden');
+      }
+    });
+
+    // =========================================================
+    // 3. BUKA HALAMAN CERITA DARI SAMPUL PEMBUKA
+    // =========================================================
+    openStoryBtn.addEventListener('click', () => {
+      // Putar lagu otomatis saat pengguna berinteraksi
+      playBackgroundMusic();
+
+      // Hilangkan layar sampul perlahan
+      coverScreen.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+      setTimeout(() => {
+        coverScreen.style.display = 'none';
+      }, 950);
+
+      // Tampilkan cerita utama & pemutar musik mengambang
+      mainStory.classList.remove('opacity-0');
+      musicPlayerPill.classList.remove('translate-y-24', 'opacity-0');
+
+      // Jalankan pengecekan animasi scroll pertama kali
+      triggerScrollReveal();
+    });
+
+    // =========================================================
+    // 4. ANIMASI SCROLL REVEAL & PROGRESS BAR MEMBACA
+    // =========================================================
+    const revealElements = document.querySelectorAll('.reveal-section');
+    const progressBar = document.getElementById('reading-progress');
+
+    function triggerScrollReveal() {
+      const windowHeight = window.innerHeight;
+      revealElements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < windowHeight - 75) {
+          el.classList.add('is-visible');
+        }
+      });
+    }
+
+    function updateReadingProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    }
+
+    window.addEventListener('scroll', () => {
+      triggerScrollReveal();
+      updateReadingProgress();
+    }, { passive: true });
+
+    // =========================================================
+    // 5. INTERAKSI AMPLOP SURAT (BAB 07)
+    // =========================================================
+    const toggleLetterBtn = document.getElementById('toggle-letter-btn');
+    const letterContent = document.getElementById('letter-content');
+    const letterBtnText = document.getElementById('letter-btn-text');
+    const letterBtnIcon = document.getElementById('letter-btn-icon');
+    let isLetterOpen = false;
+
+    toggleLetterBtn.addEventListener('click', () => {
+      isLetterOpen = !isLetterOpen;
+      if (isLetterOpen) {
+        letterContent.classList.add('open');
+        letterBtnText.textContent = 'Tutup Lipatan Surat';
+        letterBtnIcon.textContent = '📖';
+      } else {
+        letterContent.classList.remove('open');
+        letterBtnText.textContent = 'Buka Surat Untuk Adek';
+        letterBtnIcon.textContent = '✉️';
+      }
+    });
+
+    // =========================================================
+    // 6. INTERAKSI TOMBOL PELUK & TANDA CINTA
+    // =========================================================
+    const loveTapBtn = document.getElementById('love-tap-btn');
+    const loveFeedback = document.getElementById('love-feedback');
+
+    loveTapBtn.addEventListener('click', (e) => {
+      loveFeedback.classList.remove('opacity-0');
+      const rect = loveTapBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      const hearts = ['♥', '🤍', '✨', '🤎'];
+      for (let i = 0; i < 16; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'heart-burst text-lg sm:text-2xl select-none';
+        heart.textContent = hearts[i % hearts.length];
+        heart.style.left = `${centerX}px`;
+        heart.style.top = `${centerY}px`;
+        heart.style.color = i % 2 === 0 ? '#C88A7B' : '#D4A373';
+
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() * 0.4 - 0.2);
+        const distance = 75 + Math.random() * 110;
+        heart.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+        heart.style.setProperty('--ty', `${Math.sin(angle) * distance - 40}px`);
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1350);
+      }
+    });
+
+    // =========================================================
+    // 7. LIGHTBOX PERBESAR FOTO POLAROID
+    // =========================================================
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(cardEl) {
+      const img = cardEl.querySelector('img');
+      const caption = cardEl.querySelector('p');
+      if (!img) return;
+      lightboxImg.src = img.src;
+      lightboxCaption.textContent = caption ? caption.textContent.trim() : '';
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    }
+
+    // =========================================================
+    // 8. PARTIKEL KELOPAK / CAHAYA HALUS DI LATAR BELAKANG
+    // =========================================================
+    function createFloatingParticles() {
+      const container = document.getElementById('particles-container');
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal rounded-full';
+        const size = 6 + Math.random() * 8;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size}px`;
+        petal.style.left = `${Math.random() * 100}vw`;
+        petal.style.backgroundColor = i % 2 === 0 ? 'rgba(200, 138, 123, 0.28)' : 'rgba(212, 163, 115, 0.28)';
+        petal.style.animationDuration = `${14 + Math.random() * 14}s`;
+        petal.style.animationDelay = `${Math.random() * 12}s`;
+        container.appendChild(petal);
+      }
+    }
+
+    // =========================================================
+    // 9. PEMUAT FOTO & LAGU LOKAL (UNTUK PRATINJAU LANGSUNG)
+    // =========================================================
+    const mediaHelperModal = document.getElementById('media-helper-modal');
+    const toggleMediaHelper = document.getElementById('toggle-media-helper');
+    const quickMediaBtn = document.getElementById('quick-media-btn');
+    const closeMediaHelper = document.getElementById('close-media-helper');
+    const doneMediaHelper = document.getElementById('done-media-helper');
+    const localPhotosInput = document.getElementById('local-photos-input');
+    const localAudioInput = document.getElementById('local-audio-input');
+    const photoUploadStatus = document.getElementById('photo-upload-status');
+    const audioUploadStatus = document.getElementById('audio-upload-status');
+    const songTitleLabel = document.getElementById('song-title-label');
+
+    function openMediaModal() {
+      mediaHelperModal.classList.remove('hidden');
+      mediaHelperModal.classList.add('flex');
+    }
+
+    function closeMediaModal() {
+      mediaHelperModal.classList.add('hidden');
+      mediaHelperModal.classList.remove('flex');
+    }
+
+    toggleMediaHelper.addEventListener('click', openMediaModal);
+    quickMediaBtn.addEventListener('click', openMediaModal);
+    closeMediaHelper.addEventListener('click', closeMediaModal);
+    doneMediaHelper.addEventListener('click', closeMediaModal);
+
+    // Ganti 7 slot foto secara otomatis dari file yang dipilih user
+    localPhotosInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      files.slice(0, 7).forEach((file, idx) => {
+        const targetImg = document.getElementById(`story-photo-${idx + 1}`);
+        if (targetImg) {
+          targetImg.src = URL.createObjectURL(file);
+        }
+      });
+
+      photoUploadStatus.textContent = `${Math.min(files.length, 7)} foto berhasil dipasang ke dalam cerita!`;
+      photoUploadStatus.classList.add('text-rosewood', 'font-medium');
+    });
+
+    // Ganti lagu latar dari file audio yang dipilih user
+    localAudioInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const audioUrl = URL.createObjectURL(file);
+      bgMusic.src = audioUrl;
+      songTitleLabel.textContent = file.name.replace(/\.[^/.]+$/, '');
+      audioUploadStatus.textContent = `Lagu "${file.name}" siap diputar!`;
+      audioUploadStatus.classList.add('text-rosewood', 'font-medium');
+
+      if (coverScreen.style.display === 'none') {
+        playBackgroundMusic();
+      }
+    });
+
+    // Jalankan partikel saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', createFloatingParticles);
+  </script>
+</body>
+</html>
